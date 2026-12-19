@@ -1,0 +1,83 @@
+schema: YR_ATG_CB_R007_PRERELEASE
+task_id: ANTIGRAVITY_ATG_CB_R006_CORRECTIVE_EXECUTION
+target_revision: R007
+date: '2026-12-19'
+expected_result: R007_PRE_RELEASE_HOLD
+verdict: HOLD
+final_judgment: HUMAN_REVIEW_REQUIRED
+authority: HUMAN_ONLY
+authority_effect: NONE
+canonical_effect: NONE
+atg_theorem_claim: NOT_APPLICABLE
+publication_boundary: PRE_RELEASE_FREEZE_ONLY
+remote_publication_authorized: false
+remote_actions_performed: none (no git push, no HF upload)
+open_blockers_unchanged:
+- BLOCKER-01
+- BLOCKER-02
+- BLOCKER-03
+- BLOCKER-04
+defaults_unchanged:
+  thresholds: unchanged
+  max_iter: 40
+  early_eps: 1.0e-12
+  k: d
+  stall_window: 80/100 and consecutive >50
+  default_route: CPU_ONLY
+baseline:
+  r006_zip_sha256: 4203c162d4eedccaf6a1e9fb00cb2a7007ab1b865176144f7a39f38232eb1578
+  r006_file_count: 31
+  r001_r004_sha256: 1d3222ec232561bf788a162b3a3e206b0760f91737896538fa0270894465abac
+  r005_sha256sums_sha256: 4612e965a5b344759fe0a8506793480be1d7641d68c56f5f1cc7b8e3b52724bc
+corrective_status:
+  A01: DONE_WITH_CAVEATS
+  A02: PARTIAL
+  A03: DONE
+  A04: DONE_IMPLEMENTATION_PRODUCTION_KEYS_UNKNOWN
+  A05: DONE
+  B01: DONE
+  B02: PARTIAL
+  B03: PARTIAL
+  B04: DONE
+  B05: DONE
+  B06: DONE
+  B07: DONE
+  B08: PARTIAL
+  D01: DONE
+  D02: DONE
+key_findings:
+  A01: Guard rescue path observed on 5 constructed crossings; eps 1e-5 rescued 0/5; eps>=1e-4 rescued 5/5. Sample-limited.
+  A02: No TDR/hang; Vulkan SLM slowed 1.42x by continuous OpenCL load; GPU vs CPU absolute speed disagrees with R006 run;
+    routing unresolved.
+  A03: 6.7x restated as observed ratio; guaranteed bound UNKNOWN; R006 'eps 1e-4 too narrow' not reproduced.
+  A04: Crypto stage and authority stage separated; replay, revocation, key binding, scope, independence group, SOLO delay
+    tested; production key operations UNKNOWN.
+  A05: Canonical yr.asset.* namespace; bare ASSET_xx rejected; misroute detected; historical IDs untouched.
+gate_summary:
+  total: 16
+  status_counts:
+    PASS: 14
+    PASS_WITH_CAVEATS: 1
+    EXECUTED_NO_SAFETY_VIOLATION_ROUTING_UNRESOLVED: 1
+  rule: Only executed gates counted; partial results are not promoted to PASS.
+unknown_shelf:
+- Guaranteed f32 error bound / guard width adoption (HUMAN_ONLY)
+- CPU/iGPU routing change (HUMAN_ONLY)
+- 'GPU memory pressure and per-call switch cost: NOT_MEASURED'
+- 'Long-duration contention stability: NOT_MEASURED'
+- Raw per-trial series for G2 not persisted
+- 'Production key provisioning/rotation/approver registry: UNKNOWN'
+- 'SOLO_TWO_STEP 60 s delay and independence_group semantics: placeholders pending HUMAN_ONLY'
+- 'Source commit SHA: UNKNOWN'
+- 'Distribution strip/PDB policy: UNKNOWN'
+- 'Parity inputs beyond 6 reference cases + 4 narrow-gap vectors: UNKNOWN'
+- R005 receipt uses R006-style asset numbering (immutable, crosswalk in R007_CROSS_ASSET_MAPPING)
+archive:
+  name: atg-circuit-breaker-prerelease-r007.zip
+  sha256: bd24d9d354ee448f7d82771edb9aa2f23013a52654aeed7f7e234d6686a9f5d5
+  file_count: 32
+  classes:
+    MODIFIED_FROM_R006: 7
+    CARRIED_FROM_R006_UNCHANGED: 20
+    NEW_R007_GENERATED_RESULT: 2
+    NEW_R007_SOURCE: 3

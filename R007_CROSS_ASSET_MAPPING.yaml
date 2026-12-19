@@ -1,0 +1,37 @@
+schema: R007_CROSS_ASSET_MAPPING
+namespace_rule: Only canonical yr.asset.* identifiers are accepted by R007 adapters; bare ASSET_01..04 are rejected fail-closed
+  (UNKNOWN_ASSET).
+historical_evidence_policy: Historical audits keep their original IDs. R005 receipts used the R006-style numbering and are
+  NOT rewritten (immutable); this table is the authoritative crosswalk.
+assets:
+- canonical_id: yr.asset.ingridge_os
+  historical_id: HIST_ASSET_01
+  r006_id: R006_ASSET_04
+  repo: YamRail/ingridge-gen-os
+  rust_adapter: Asset04IngridgeOsAdapter
+  python_adapter: null
+- canonical_id: yr.asset.mcaf
+  historical_id: HIST_ASSET_02
+  r006_id: R006_ASSET_03
+  repo: YamRail/mcaf-fleet-benchmark
+  rust_adapter: Asset03McafAdapter
+  python_adapter: null
+- canonical_id: yr.asset.bandog
+  historical_id: HIST_ASSET_03
+  r006_id: R006_ASSET_01
+  repo: YamRail/bandog-slm-containment-bench
+  rust_adapter: Asset01BanDogAdapter
+  python_adapter: null
+- canonical_id: yr.asset.drawing_validation
+  historical_id: HIST_ASSET_04
+  r006_id: R006_ASSET_02
+  repo: YamRail/drawing-validation-cad-quarantine
+  rust_adapter: Asset02DrawingValidationAdapter
+  python_adapter: python/atg_cb_asset02_adapter.py
+misroute_behavior:
+  rust:
+  - MisroutedAsset (typed Err)
+  - UNKNOWN_ASSET / MISROUTED_ASSET tuple on mcaf string path
+  python: (11, UNKNOWN_ASSET|MISROUTED_ASSET, False)
+unverified:
+- 'Whether the historical numbering in the order document matches every earlier receipt beyond those inspected: UNKNOWN'

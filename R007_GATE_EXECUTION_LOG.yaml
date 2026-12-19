@@ -1,0 +1,141 @@
+schema: R007_GATE_EXECUTION_LOG
+state: READY_FOR_HUMAN_REVIEW
+gate_total: 16
+gates:
+- gate_id: G-01
+  name: BASELINE_VERIFY_PRE
+  invariant: INV-01
+  status: PASS
+  evidence: 6/6 baseline artifacts EXACT_MATCH before work
+- gate_id: G-02
+  name: CLIPPY_ALL_TARGETS_ALL_FEATURES_D_WARNINGS
+  invariant: INV-03
+  status: PASS
+  evidence: exit 0, 0 warnings (run after A04 test expansion)
+- gate_id: G-03
+  name: CARGO_TEST_DEFAULT
+  invariant: INV-06
+  status: PASS
+  evidence: 11 passed, 0 failed, 0 ignored
+- gate_id: G-04
+  name: CARGO_TEST_AUDIT
+  invariant: INV-06
+  status: PASS
+  evidence: 13 passed, 0 failed (A04 authority, A05, B05 included)
+- gate_id: G-05
+  name: CARGO_TEST_IGPU
+  invariant: INV-06
+  status: PASS
+  evidence: 13 passed, 0 failed
+- gate_id: G-06
+  name: CARGO_TEST_ALL_FEATURES
+  invariant: INV-06
+  status: PASS
+  evidence: 15 passed, 0 failed
+- gate_id: G-07
+  name: F05_BINARY_EXPOSURE_B01
+  invariant: INV-05
+  status: PASS
+  evidence: '{"default_rlib_symbol_hits": 0, "audit_rlib_symbol_hits_positive_control": 208, "executor_exe_symbol_hits": 0,
+    "executor_exe_export_hits": 0, "default_rlib_string_hits": 0, "executor_exe_string_hits": 0, "audit_rlib_string_hits_positive_control":
+    100, "executor_cli_stdout": "CLOSED", "executor_pdb_string_hits": 0, "debug_info_policy": "profile.release debug=false;
+    PDB scanned if present; strip/stripping policy for distribution is UNKNOWN (HUMAN_ONLY)"}'
+- gate_id: G-08
+  name: R004_HARNESS_CONSERVATION
+  invariant: INV-06
+  status: PASS
+  evidence: total=1350 closed=426 held=372 tripped_geom=552; v1=15/15 v4=12/12
+- gate_id: G-09
+  name: PYTHON_COMPILE_AND_REFERENCE
+  invariant: INV-06
+  status: PASS
+  evidence: reference cases=6 worst_rel_diff=4.363e-15
+- gate_id: G-10
+  name: PYTHON_RUST_PARITY_B04
+  invariant: INV-06
+  status: PASS
+  evidence: cases=4 verdict_match=4/4 worst_corr_rel_err=1.341e-10
+- gate_id: G-11
+  name: G1_GUARD_RESCUE_A01_A03_B02
+  invariant: INV-05
+  status: PASS_WITH_CAVEATS
+  evidence: cases=29 unguarded_misclass=5 FN=3; guard 1e-3 rescued 5/5; domain limited to d=128 n=1000
+- gate_id: G-12
+  name: G2_CONTENTION_A02_B03_B08
+  invariant: INV-05
+  status: EXECUTED_NO_SAFETY_VIOLATION_ROUTING_UNRESOLVED
+  evidence: tdr_or_hang=False; n=10/series; single 22s wave; routing decision is HUMAN_ONLY
+- gate_id: G-13
+  name: CROSS_ASSET_NAMESPACE_A05
+  invariant: INV-07
+  status: PASS
+  evidence: 'a05 test: bare ASSET_xx -> UNKNOWN_ASSET, misroute -> MISROUTED_ASSET (Rust + Python)'
+- gate_id: G-14
+  name: YAML_SYNTAX_D01
+  invariant: INV-04
+  status: PASS
+  evidence: 'all R007 YAML files parsed with PyYAML safe_load and round-trip equal; R006 receipt parse: PARSE_FAIL: while
+    parsing a block mapping |   in "<unicode string>", line 78, column 3:'
+- gate_id: G-15
+  name: SIEVE_HYGIENE
+  invariant: INV-04
+  status: PASS
+  evidence: 'leak/BOM/U+FFFD scan over 36 text blobs: findings=[]'
+- gate_id: G-16
+  name: BASELINE_VERIFY_POST
+  invariant: INV-01
+  status: PASS
+  evidence: 6/6 baseline artifacts EXACT_MATCH after work (R001-R006 unmodified)
+reconciliation_B07:
+  r006_claimed_gate_count: 14
+  r006_yaml_gate_entries_by_regex: 14
+  r006_gate_ids:
+  - RUST_BUILD_DEFAULT
+  - RUST_BUILD_HARNESS_AUDIT
+  - RUST_BUILD_IGPU
+  - RUST_CLIPPY_ALL_TARGETS_ALL_FEATURES_D_WARNINGS
+  - RUST_TESTS_DEFAULT
+  - RUST_TESTS_AUDIT_G3
+  - RUST_TESTS_IGPU
+  - RUST_TESTS_ALL_FEATURES
+  - F05_DUMPBIN_SYMBOLS_AUDIT
+  - R004_HARNESS_V1_V5_CONSERVATION
+  - PYTHON_STDLIB_COMPILE_AND_PARITY
+  - G1_NARROW_EIGENVALUE_GAP_SWEEP
+  - G2_VULKAN_SLM_X_OPENCL_CB_CONTENTION
+  - PRE_RELEASE_PACKAGE_HYGIENE_AND_ZIP
+  r006_yaml_parse_result: 'PARSE_FAIL: while parsing a block mapping |   in "<unicode string>", line 78, column 3:'
+  note: R006 receipt is historical evidence and is left unmodified.
+key_rename_table_D02:
+  policy: old keys preserved in R006 evidence; new names used from R007
+  mapping:
+  - old: guard_1e4_triggers
+    new: guard_eps_1e_minus_4_triggers
+  - old: guard_1e4_fn
+    new: guard_eps_1e_minus_4_fn
+  - old: guard_1e3_triggers
+    new: guard_eps_1e_minus_3_triggers
+  - old: guard_1e3_fn
+    new: guard_eps_1e_minus_3_fn
+  - old: guard_5e3_triggers
+    new: guard_eps_5e_minus_3_triggers
+  - old: guard_5e3_fn
+    new: guard_eps_5e_minus_3_fn
+  - old: avg_guarded_1e3_ms
+    new: avg_guarded_eps_1e_minus_3_ms
+  - old: eps_1e4
+    new: eps_1e_minus_4
+  - old: eps_1e3_recommended
+    new: eps_1e_minus_3
+  - old: eps_5e3
+    new: eps_5e_minus_3
+status_counts:
+  PASS: 14
+  PASS_WITH_CAVEATS: 1
+  EXECUTED_NO_SAFETY_VIOLATION_ROUTING_UNRESOLVED: 1
+correction_log:
+- gate_id: G-08
+  defect: held= field contained a SHA-256 value (variable reuse in freeze script)
+  contaminant_sha256: d9a43cf5388a648e519ec7a24b57e2b3caaed45bd31525d70ad78bf4f11951a6
+  corrected_to: held=372
+  source_of_truth: r004_harness stdout conservation_held=372

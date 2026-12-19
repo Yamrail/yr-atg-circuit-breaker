@@ -1,0 +1,182 @@
+schema: R007_EVIDENCE_MANIFEST
+source_commit_sha: 738eaa9f17eef3c42500a2a17281e2bdfcb6d61c
+baseline_r006_zip_sha256: 4203c162d4eedccaf6a1e9fb00cb2a7007ab1b865176144f7a39f38232eb1578
+baseline_r006_file_count: 31
+r007_file_count: 32
+class_counts:
+  MODIFIED_FROM_R006: 7
+  CARRIED_FROM_R006_UNCHANGED: 20
+  NEW_R007_GENERATED_RESULT: 2
+  NEW_R007_SOURCE: 3
+files_removed_vs_r006:
+- python/r006_g1_parity_vectors.json
+- python/test_r006_parity.py
+- r006_g1_g2_results.json
+- src/bin_r006_verify.rs
+provenance_note: Test results r007_adversarial_results.json were produced by a binary built before a path-only edit of bin_r007_adversarial.rs
+  (pre-edit sha256 fe28ab33549be2687a6d77906b262c9d0780021658326cc5044f15ce357fa2ad). Harness was not re-run to avoid altering
+  measured output; this is disclosed, not asserted equivalent by re-measurement.
+files:
+- path: Cargo.lock
+  sha256: 5a4907ce96f6e8360bc73d5ffabcfd14ef71aefba489c4f4db5fed2bca7553f5
+  size_bytes: 168
+  class: MODIFIED_FROM_R006
+  r006_sha256: fc4a9a010ba83c414433a9e638c48b11f3ed8712a8cc1885703a1fd4e73dbfef
+- path: Cargo.toml
+  sha256: 14f591a52d1b198a21f0d7e5085fe0beb8e086ad6ebeefa20efe3e18e32399db
+  size_bytes: 592
+  class: MODIFIED_FROM_R006
+  r006_sha256: caa513a4697bf131374dd2f2e6cc13e0b963b7222e18fb561f116e93bc4228be
+- path: python/atg_cb_asset02_adapter.py
+  sha256: 06bbd0f3066c5be1f36ab7de1e4e215a9a7201da4250ed6878b9701a65a09698
+  size_bytes: 2341
+  class: MODIFIED_FROM_R006
+  r006_sha256: 46f50011ee91c6746eb00061c0811cce078699c5e9bad335f67b6727f75d1fd4
+- path: python/parity_cases.txt
+  sha256: c6cc323d63474e18b44ce8920798a1cc693862073316d1e3fc1a34c0e20c6206
+  size_bytes: 2852674
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: c6cc323d63474e18b44ce8920798a1cc693862073316d1e3fc1a34c0e20c6206
+- path: python/r007_parity_vectors.json
+  sha256: b66d0ef21a682f450d0e5285bbf4a15148bd4a150415f2e2a03a6c5a7419a84c
+  size_bytes: 6401037
+  class: NEW_R007_GENERATED_RESULT
+  r006_sha256: null
+- path: python/reference.py
+  sha256: 38d94084fe6fdb89c4c658c3419fc36f6258e09754d026de991965df4110beb4
+  size_bytes: 8999
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 38d94084fe6fdb89c4c658c3419fc36f6258e09754d026de991965df4110beb4
+- path: python/test_r007_parity.py
+  sha256: 9f0b67d7c7615854a53166d4de2aab7501cdde839ecfb97d1656caa915ed3d4f
+  size_bytes: 2501
+  class: NEW_R007_SOURCE
+  r006_sha256: null
+- path: r007_adversarial_results.json
+  sha256: 390cdde6598f7b80e50d994e2ed4b00b68978dc70a5ea8122ffdf9213fdd44ca
+  size_bytes: 2381
+  class: NEW_R007_GENERATED_RESULT
+  r006_sha256: null
+- path: results/parity_cases.txt
+  sha256: c6cc323d63474e18b44ce8920798a1cc693862073316d1e3fc1a34c0e20c6206
+  size_bytes: 2852674
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: c6cc323d63474e18b44ce8920798a1cc693862073316d1e3fc1a34c0e20c6206
+- path: results_r004/mapping.csv
+  sha256: 46b3695017097b3cbc878ad78b1bea0380d641f647295106209068a6fdcb4f28
+  size_bytes: 805
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 46b3695017097b3cbc878ad78b1bea0380d641f647295106209068a6fdcb4f28
+- path: results_r004/parity_python_r004.csv
+  sha256: 3b824cde1c56125ca2b3fb050bd105a9fd3f13aad558323c06e06c30fe1a1e7c
+  size_bytes: 993
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 3b824cde1c56125ca2b3fb050bd105a9fd3f13aad558323c06e06c30fe1a1e7c
+- path: results_r004/parity_rust_r004.csv
+  sha256: 6cd329046e5196e3e0def29d1f65c3be971be3c30ad345b77ac5ab76a8212fbc
+  size_bytes: 896
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 6cd329046e5196e3e0def29d1f65c3be971be3c30ad345b77ac5ab76a8212fbc
+- path: results_r004/snapshot_sample.txt
+  sha256: 90c40ccd16fc12bf7449e7b970120ebd7da6b4659f49effb0ab3fe155f749a5a
+  size_bytes: 373
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 90c40ccd16fc12bf7449e7b970120ebd7da6b4659f49effb0ab3fe155f749a5a
+- path: results_r004/summary.txt
+  sha256: 5712c27a98c4e9a5558f7e33d67c9ab934b85bd7f3a1d0e6818bb26dd25bf63a
+  size_bytes: 2043
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 5712c27a98c4e9a5558f7e33d67c9ab934b85bd7f3a1d0e6818bb26dd25bf63a
+- path: results_r004/v1_contract.csv
+  sha256: 62be92a6c6461baa42cce5c23b358443e297a6ec582e5b0b12b50b24d69b29fc
+  size_bytes: 926
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 62be92a6c6461baa42cce5c23b358443e297a6ec582e5b0b12b50b24d69b29fc
+- path: results_r004/v2_stall.csv
+  sha256: c0e7e9d1b55611c10f4cb4db59ccb4e16aa15c293e438e930cd816057ca9a870
+  size_bytes: 533
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: c0e7e9d1b55611c10f4cb4db59ccb4e16aa15c293e438e930cd816057ca9a870
+- path: results_r004/v3_corr_band.csv
+  sha256: 8a52e9ad14137dce3ebbd35fa6aaed6055c264258a5962ac289f9db59b70febe
+  size_bytes: 294
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 8a52e9ad14137dce3ebbd35fa6aaed6055c264258a5962ac289f9db59b70febe
+- path: results_r004/v3_subsample.csv
+  sha256: 6a21c88fcb3af671ba514ffe0b9ab8d17757955b6a2ca5ad1dd6f5de20ce4406
+  size_bytes: 157
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 6a21c88fcb3af671ba514ffe0b9ab8d17757955b6a2ca5ad1dd6f5de20ce4406
+- path: results_r004/v4_half_open.csv
+  sha256: a052e77c4319ad683ffcccbea631e3ebc6be87198414786563d7e74b898a779d
+  size_bytes: 851
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: a052e77c4319ad683ffcccbea631e3ebc6be87198414786563d7e74b898a779d
+- path: results_r004/v5_regression.csv
+  sha256: 013a8a76737e0dfa8a0b57e378e274fb2b292cfcc84134f65772c7e5c9f5bbed
+  size_bytes: 302
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 013a8a76737e0dfa8a0b57e378e274fb2b292cfcc84134f65772c7e5c9f5bbed
+- path: src/adapters.rs
+  sha256: a46bab6b45603bf8392afe18c6750698a610e3889e4d656294dbbaf64f9b44b2
+  size_bytes: 12625
+  class: MODIFIED_FROM_R006
+  r006_sha256: ed51ca178ab55b43150f42c3c642e88c7b7f05c36b28ba986252dc4149c42f57
+- path: src/audit.rs
+  sha256: efaa9d131fe98cc48f7b468a136f8cf1422206f170b0abd5f642c794bc173147
+  size_bytes: 8576
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: efaa9d131fe98cc48f7b468a136f8cf1422206f170b0abd5f642c794bc173147
+- path: src/bin_executor_cli.rs
+  sha256: ec3aeba94f56074fdd5e672716b6ac3f2b60f4d775b832d81a9d3f197b4cb1a3
+  size_bytes: 863
+  class: NEW_R007_SOURCE
+  r006_sha256: null
+- path: src/bin_r007_adversarial.rs
+  sha256: aa44b5c169bd71455b9ad20c6071ef98f834405da5818ba9ddca38021ca75e01
+  size_bytes: 22848
+  class: NEW_R007_SOURCE
+  r006_sha256: null
+- path: src/hitl_bridge.rs
+  sha256: 2a4374660e865a4f431660321f834c466a4b4151f75ba52656b9e613c0caecb2
+  size_bytes: 20880
+  class: MODIFIED_FROM_R006
+  r006_sha256: ef0eb327f306b85305f493c002411b4f8e76141d7e3afa51ab5ac354f0276459
+- path: src/igpu.rs
+  sha256: 77d0c6d957489aba774144a0708095db47d542860274d1417cebf8e949af8013
+  size_bytes: 9818
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 77d0c6d957489aba774144a0708095db47d542860274d1417cebf8e949af8013
+- path: src/lib.rs
+  sha256: 745c0a8e8dfdd705b311fea0399896741ae564989556f185dae3ef975eb554f9
+  size_bytes: 34858
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 745c0a8e8dfdd705b311fea0399896741ae564989556f185dae3ef975eb554f9
+- path: src/main.rs
+  sha256: 3b2996abf7c4dc0d385661d8be38d7324aff29145f613e37c2dd6a875b52d5bb
+  size_bytes: 20081
+  class: MODIFIED_FROM_R006
+  r006_sha256: c1b10d4a30c7f155ffba0f43efd214a696d08287ffe7656fde604b27b4bec73b
+- path: src/main_r004.rs
+  sha256: cc6e3d990a37db7d1d51b1e6c72535c9aa79d48838da01a6999206749c7f4b72
+  size_bytes: 19534
+  class: MODIFIED_FROM_R006
+  r006_sha256: e38293a023c466c9b03238aaafe5b8f214a01d959c01c638baef71fda6a81c85
+- path: src/opencl_ffi.rs
+  sha256: 12413cd8365ee56e62e79aa98b0c6f02925c545d14e2bc28ae6b54edb38ca56d
+  size_bytes: 16366
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 12413cd8365ee56e62e79aa98b0c6f02925c545d14e2bc28ae6b54edb38ca56d
+- path: src/sha256.rs
+  sha256: 139984752500ab0b3244f2300df4835cf4bd24cb1c3b2c83606c0771f5feb634
+  size_bytes: 5428
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: 139984752500ab0b3244f2300df4835cf4bd24cb1c3b2c83606c0771f5feb634
+- path: src/token.rs
+  sha256: d9a43cf5388a648e519ec7a24b57e2b3caaed45bd31525d70ad78bf4f11951a6
+  size_bytes: 4908
+  class: CARRIED_FROM_R006_UNCHANGED
+  r006_sha256: d9a43cf5388a648e519ec7a24b57e2b3caaed45bd31525d70ad78bf4f11951a6
+source_commit_note: SHA of the source-snapshot commit (commit 1). Evidence files were added in a following commit because
+  a commit cannot contain its own SHA.
+repo_tree_equals_frozen_zip: true
